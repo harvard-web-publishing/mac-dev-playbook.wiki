@@ -2,6 +2,8 @@
 
 If you are setting up a new macOS computer, then start here. For more information, see the project's README or the other pages in this wiki.
 
+If you are updating a not-new macOS computer, then you can skip the first five steps under "First time".
+
 ## First time
 
 Use
