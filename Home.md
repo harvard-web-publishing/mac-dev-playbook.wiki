@@ -16,12 +16,11 @@ Use
 1. Type a command like `git` or `python3`. Follow the prompts to install
    developer tools.
 1. Make directories for Git repositories. Suit yourself, but something like
-   - `mkdir repos`
-   - `mkdir -p Sites/Harvard`
+   - `mkdir ~/repos`
+   - `mkdir -p ~/Sites/Harvard`
 1. Clone
-   [https://github.com/harvard-web-publishing/mac-dev-playbook](https://github.com/harvard-web-publishing/mac-dev-playbook)
-   into `repos/`.
-   - `cd repos`
+   [https://github.com/harvard-web-publishing/mac-dev-playbook](https://github.com/harvard-web-publishing/mac-dev-playbook).
+   - `cd ~/repos` (or another directory)
    - `git clone https://github.com/harvard-web-publishing/mac-dev-playbook`
    - `cd mac-dev-playbook`
 1. The upstream README says to do this step, but I am not sure it is needed:
