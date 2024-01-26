@@ -23,6 +23,7 @@ Your Drupal (or other PHP) project should have `.vscode/launch.json`. If not, th
 7. Open the "Run and Debug" panel (Command-Shift-D).
 8. Click on the green triangle next to "Listen for Xdebug". If necessary, select that from the list of debug options. VS Code is now listening on the Xdebug port (`:9003` by default).
 9. In a browser, open a web page. Choose one that will exercise the breakpoint from Step 6.
+10. VS Code should grab the focus and go to the breakpoint. You are in business!
 
 VS Code remembers stuff from your previous editing session, so you may be able to skip Step 4 most of the time.
 
