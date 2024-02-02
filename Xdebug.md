@@ -33,6 +33,6 @@ After Step 7, your VS Code window should look something like this. "Listen for X
 
 ## Troubleshooting
 
-## You do not see the green triangle in Step 8
+### You do not see the green triangle in Step 8
 
 - Make sure your Drupal project has the file `.vscode/launch.json`.
