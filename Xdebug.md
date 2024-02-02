@@ -30,3 +30,9 @@ VS Code remembers stuff from your previous editing session, so you may be able t
 After Step 7, your VS Code window should look something like this. "Listen for Xdebug" is near the upper left corner.
 
 <img width="1136" alt="VS Code with Xdebug" src="https://github.com/harvard-web-publishing/mac-dev-playbook/assets/1170799/9fd3f77b-394a-4615-a850-93dae0418ddd">
+
+## Troubleshooting
+
+## You do not see the green triangle in Step 8
+
+- Make sure your Drupal project has the file `.vscode/launch.json`.
