@@ -1,8 +1,9 @@
 ## References
 
-- https://xdebug.org/
-- https://ddev.readthedocs.io/en/stable/users/debugging-profiling/step-debugging/
-- https://code.visualstudio.com/docs/editor/debugging#_launch-configurations
+- <https://xdebug.org/>
+- <https://ddev.readthedocs.io/en/stable/users/debugging-profiling/step-debugging/>
+- <https://code.visualstudio.com/docs/editor/debugging#_launch-configurations>
+- <https://github.com/vim-vdebug/vdebug>
 
 ## VS Code
 
@@ -31,8 +32,57 @@ After Step 7, your VS Code window should look something like this. "Listen for X
 
 <img width="1136" alt="VS Code with Xdebug" src="https://github.com/harvard-web-publishing/mac-dev-playbook/assets/1170799/9fd3f77b-394a-4615-a850-93dae0418ddd">
 
+## Vim
+
+If you set `configure_vim: true` in `default.config.yml` before running the
+playbook in this project, then you should have MacVim installed along with the
+Vdebug plugin.
+
+### Setup
+
+Todo: Automate these steps. Find a better way to set path maps.
+
+1. Tell the Vim help system where to find the docs. Start vim and
+   `:helptags ALL`
+2. Add the lines below to `~/.vimrc`:
+
+```vim
+" Vdebug configuration
+augroup xdebug
+  au!
+  au VimEnter * VdebugOpt port 9003
+  au VimEnter * let g:vdebug_options.path_maps = {'/var/www/html': $HOME . '/Sites/Harvard/hwp-curie'}
+  au VimEnter * let g:vdebug_options.watch_window_style = 'compact'
+augroup END
+```
+
+### Start an Xdebug session
+
+0. For full instructions, `:help Vdebug`.
+1. Start the project if needed: `ddev start`.
+2. Enable Xdebug: `ddev xdebug on` (or just `ddev xdebug`).
+3. Edit some file.
+4. Set a breakpoint: `:Breakpoint`.
+5. Tell Vim to listen on Port `:9003`: `<F5>` or `:python3 debugger.run()`.
+6. In a browser, open a web page. Choose one that will exercise the breakpoint from Step 4.
+7. Switch to Vim.
+
+### Vdebug cheat sheet
+
+For more information, `:help VdebugCommands`.
+
+| Action        | Key    | Command line                        |
+| ------        | ---    | ----------------------------------- |
+| Run           | `<F5>` | `:python3 debugger.run()`           |
+| Step over     | `<F2>` | `:python3 debugger.step_over()`     |
+| Step in       | `<F3>` | `:python3 debugger.step_into()`     |
+| Step out      | `<F4>` | `:python3 debugger.step_out()`      |
+| Run to cursor | `<F9>` | `:python3 debugger.run_to_cursor()` |
+| Detach        | `<F7>` | `:python3 debugger.detach()`        |
+| Stop/close    | `<F6>` | `:python3 debugger.close()`         |
+
 ## Troubleshooting
 
-### You do not see the green triangle in Step 8
+### You do not see the green triangle in Step 8 (VS Code)
 
 - Make sure your Drupal project has the file `.vscode/launch.json`.
