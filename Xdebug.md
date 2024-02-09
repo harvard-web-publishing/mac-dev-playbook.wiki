@@ -67,6 +67,10 @@ augroup END
 6. In a browser, open a web page. Choose one that will exercise the breakpoint from Step 4.
 7. Switch to Vim.
 
+After the last step, you should see something like this screenshot:
+
+<img width="1307" alt="Screenshot 2024-02-09 at 2 07 49 PM" src="https://github.com/harvard-web-publishing/mac-dev-playbook/assets/1170799/a039aaeb-28d9-4c94-882a-bd742bc1036c">
+
 ### Vdebug cheat sheet
 
 For more information, `:help VdebugCommands`.
