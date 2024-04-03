@@ -2,7 +2,7 @@
 
 If you are setting up a new macOS computer, then start here. For more information, see the project's README or the other pages in this wiki.
 
-If you are updating a not-new macOS computer, then you can skip the first five steps under "First time".
+If you are updating a not-new macOS computer, then you can skip the first five steps under "First time". If you have installed `brew` and used that to install `pip3`, then you can try using that instead of `/usr/bin/pip3`, but I have not tested that approach.
 
 ## First time
 
@@ -24,10 +24,10 @@ Use
    - `git clone https://github.com/harvard-web-publishing/mac-dev-playbook`
    - `cd mac-dev-playbook`
 1. The upstream README says to do this step, but I am not sure it is needed:
-   - `sudo pip3 install --upgrade pip`
+   - `sudo /usr/bin/pip3 install --upgrade pip`
 1. Install Ansible:
    - `export PATH="$HOME/Library/Python/3.9/bin:/opt/homebrew/bin:$PATH"`
-   - `pip3 install ansible`.
+   - `/usr/bin/pip3 install ansible`.
 1. Download Ansible roles:
    - `ansible-galaxy install -r requirements.yml`
 
