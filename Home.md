@@ -2,7 +2,10 @@
 
 If you are setting up a new macOS computer, then start here. For more information, see the project's README or the other pages in this wiki.
 
-If you are updating a not-new macOS computer, then you can skip the first five steps under "First time". If you have installed `brew` and used that to install `pip3`, then you can try using that instead of `/usr/bin/pip3`, but I have not tested that approach.
+If you are updating a not-new macOS computer, then ...
+- You can skip the first five steps under "First time".
+- If you have installed `brew` and used that to install `pip3`, then you can try using that instead of `/usr/bin/pip3`, but I have not tested that approach.
+- In Step 10, make sure to comment-out any apps that are already installed. (Examples: Slack, Firefox, Chrome.) If they are not managed with Homebrew, and not commented out, then the playbook will fail. See [Issue #7](/harvard-web-publishing/mac-dev-playbook/issues/7).
 
 ## First time
 
