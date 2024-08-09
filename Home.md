@@ -67,9 +67,10 @@ not enough to qualify as "educational use".)
 1. Run the playbook again if you have made changes.
 1. Install a local CA: `mkcert -install`
 1. Start `colima` as recommended by the DDev docs:
-   - `colima start --cpu 4 --memory 6 --disk 100 --vm-type=qemu --mount-type=sshfs --dns=1.1.1.1`
-
-The last step creates the configuration file `~/.colima/default/colima.yaml`.
+   - `limactl create --name=default --vm-type=vz --mount-type=virtiofs --mount-writable --memory=6 --cpus=4 --disk=100 template://docker`
+   - `docker context create lima-default --docker "host=unix://$HOME/.lima/default/sock/docker.sock"`
+   - `docker context use lima-default`
+   - `limactl start`
 
 To do: install the config file with the recommended DDev settings as part of the
 playbook.
