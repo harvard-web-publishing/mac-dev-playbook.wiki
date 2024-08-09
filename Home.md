@@ -55,18 +55,18 @@ again.
 
 Reference: https://ddev.readthedocs.io/en/stable/users/install/docker-installation/#macos
 
-[Colima](https://github.com/abiosoft/colima) is a free, open-source option.
+[Lima](https://github.com/lima-vm/lima) is a free, open-source option.
 According to the terms of service for Docker Desktop, we have to pay for a
 subscription if we want to use it. (Working for an educational institution is
 not enough to qualify as "educational use".)
 
 1. Do not comment out `ddev/ddev` nor `ngrok/ngrok` from the `homebrew_taps`list.
-1. Do not comment out `colima`, `ddev`, nor `nss` from the
+1. Do not comment out `lima`, `ddev`, nor `nss` from the
    `homebrew_installed_packages`list.
 1. Do not comment out `ngrok` from the `homebrew_cask_apps`list.
 1. Run the playbook again if you have made changes.
 1. Install a local CA: `mkcert -install`
-1. Start `colima` as recommended by the DDev docs:
+1. Start `lima` as recommended by the DDev docs:
    - `limactl create --name=default --vm-type=vz --mount-type=virtiofs --mount-writable --memory=6 --cpus=4 --disk=100 template://docker`
    - `docker context create lima-default --docker "host=unix://$HOME/.lima/default/sock/docker.sock"`
    - `docker context use lima-default`
@@ -79,7 +79,7 @@ To do: the `vm-type` and `mount-type` in the config file are different from the
 DDev recommendations. Maybe I did something wrong, or maybe things have changed
 and the DDev docs need to be updated.
 
-To do: set up autostart with `brew services start colima`?
+To do: set up autostart with `brew services start lima`?
 
 If you want to use `ddev share`, then you need an account on https://ngrok.com.
 The local component is installed with Homebrew (unless you comment it out in
