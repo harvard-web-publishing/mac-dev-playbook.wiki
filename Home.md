@@ -55,31 +55,18 @@ again.
 
 Reference: https://ddev.readthedocs.io/en/stable/users/install/docker-installation/#macos
 
-[Lima](https://github.com/lima-vm/lima) is a free, open-source option.
-According to the terms of service for Docker Desktop, we have to pay for a
-subscription if we want to use it. (Working for an educational institution is
-not enough to qualify as "educational use".)
+[Orbstack](https://orbstack.dev/) is our chosen option. Peter says he has an email from them confirming we have permission to use it without a license, but that he is also working long-term on licensing.
+
+Please follow the above official DDEV documentation on installing Orbstack (but basically, `brew install orbstack` and then run the OrbStack app from MacOS Applications to finish setup, choosing “Docker” as the option. Answer any prompts to allow OrbStack access).
 
 1. Do not comment out `ddev/ddev` nor `ngrok/ngrok` from the `homebrew_taps`list.
-1. Do not comment out `lima`, `ddev`, nor `nss` from the
-   `homebrew_installed_packages`list.
+1. Do not comment out `ddev`, nor `nss` from the `homebrew_installed_packages`list.
 1. Do not comment out `ngrok` from the `homebrew_cask_apps`list.
 1. Run the playbook again if you have made changes.
 1. Install a local CA: `mkcert -install`
-1. Start `lima` as recommended by the DDev docs:
-   - `limactl create --name=default --vm-type=vz --mount-type=virtiofs --mount-writable --memory=6 --cpus=4 --disk=100 template://docker`
-   - `docker context create lima-default --docker "host=unix://$HOME/.lima/default/sock/docker.sock"`
-   - `docker context use lima-default`
-   - `limactl start`
+1. You already started Orbstack after you followed the above official documentation, but you can double-check it with `orb status` and if it is not running, then just start it with `orb start`.
 
-To do: install the config file with the recommended DDev settings as part of the
-playbook.
-
-To do: the `vm-type` and `mount-type` in the config file are different from the
-DDev recommendations. Maybe I did something wrong, or maybe things have changed
-and the DDev docs need to be updated.
-
-To do: set up autostart with `brew services start lima`?
+To do: set up autostart with `brew services start orb`?
 
 If you want to use `ddev share`, then you need an account on https://ngrok.com.
 The local component is installed with Homebrew (unless you comment it out in
